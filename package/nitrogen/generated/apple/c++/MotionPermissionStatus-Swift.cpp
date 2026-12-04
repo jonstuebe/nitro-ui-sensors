@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/MotionPermissionStatus-Swift.hpp>
-#include <Sensors/private/Sensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroUISensors/private/MotionPermissionStatus-Swift.hpp>
+#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,18 +14,18 @@
 
 namespace margelo::nitro {
 
-  ::Sensors::MotionPermissionStatus JSIConverter<::Sensors::MotionPermissionStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroUISensors::MotionPermissionStatus JSIConverter<::NitroUISensors::MotionPermissionStatus>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("undetermined"): return ::Sensors::MotionPermissionStatus::fromRawValue(0);
-      case hashString("granted"): return ::Sensors::MotionPermissionStatus::fromRawValue(1);
-      case hashString("denied"): return ::Sensors::MotionPermissionStatus::fromRawValue(2);
+      case hashString("undetermined"): return ::NitroUISensors::MotionPermissionStatus::fromRawValue(0);
+      case hashString("granted"): return ::NitroUISensors::MotionPermissionStatus::fromRawValue(1);
+      case hashString("denied"): return ::NitroUISensors::MotionPermissionStatus::fromRawValue(2);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum MotionPermissionStatus - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Sensors::MotionPermissionStatus>::toJSI(jsi::Runtime& runtime, const ::Sensors::MotionPermissionStatus& value) {
+  jsi::Value JSIConverter<::NitroUISensors::MotionPermissionStatus>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::MotionPermissionStatus& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"undetermined">(runtime);
       case 1: return createJSIString<"granted">(runtime);
@@ -35,7 +35,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Sensors::MotionPermissionStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroUISensors::MotionPermissionStatus>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

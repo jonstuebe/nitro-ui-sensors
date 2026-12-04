@@ -5,22 +5,22 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JSensorType.hpp>
+#include <NitroUISensors/private/JSensorType.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
 #include <NitroModules/JSIString.hpp>
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::sensors::JSensorType> JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JSensorType>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::sensors::JSensorType::fromValue(valueFromJSI(runtime, value));
+  jni::local_ref<margelo::nitro::nitroui::sensors::JSensorType> JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JSensorType>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::sensors::JSensorType::fromValue(valueFromJSI(runtime, value));
   }
 
-  jni::alias_ref<margelo::nitro::app::sensors::JSensorType> JSIConverter<jni::alias_ref<margelo::nitro::app::sensors::JSensorType>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    return margelo::nitro::app::sensors::JSensorType::borrowedFromValue(valueFromJSI(runtime, value));
+  jni::alias_ref<margelo::nitro::nitroui::sensors::JSensorType> JSIConverter<jni::alias_ref<margelo::nitro::nitroui::sensors::JSensorType>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    return margelo::nitro::nitroui::sensors::JSensorType::borrowedFromValue(valueFromJSI(runtime, value));
   }
 
-  int32_t JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JSensorType>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  int32_t JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JSensorType>>::valueFromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
       case hashString("accelerometer"): return 0;
@@ -33,7 +33,7 @@ namespace margelo::nitro {
     }
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JSensorType>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::sensors::JSensorType> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JSensorType>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::sensors::JSensorType> value) {
     switch (value->value()) {
       case 0: return createJSIString<"accelerometer">(runtime);
       case 1: return createJSIString<"gyroscope">(runtime);
@@ -45,7 +45,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JSensorType>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JSensorType>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

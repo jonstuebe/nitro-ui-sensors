@@ -8,7 +8,7 @@ internal import NitroModules
 final class HybridSensors: HybridSensorsSpec {
   /// Readings arrive here and listeners are added and removed here, so each
   /// channel's state stays on one queue.
-  private let queue = DispatchQueue(label: "app.sensors")
+  private let queue = DispatchQueue(label: "nitroui.sensors")
   private lazy var operationQueue: OperationQueue = {
     let operations = OperationQueue()
     operations.underlyingQueue = queue
@@ -111,11 +111,11 @@ final class HybridSensors: HybridSensorsSpec {
   }
 
   func getPermissions() throws -> any Promise<MotionPermission> {
-    Promise___Sensors__MotionPermission.resolved(with: MotionAuthorization.current)
+    Promise___NitroUISensors__MotionPermission.resolved(with: MotionAuthorization.current)
   }
 
   func requestPermissions() throws -> any Promise<MotionPermission> {
-    let promise = Promise___Sensors__MotionPermission.pending()
+    let promise = Promise___NitroUISensors__MotionPermission.pending()
     MotionAuthorization.request { promise.resolve(result: $0) }
     return promise
   }

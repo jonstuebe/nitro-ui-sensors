@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/SensorType-Swift.hpp>
-#include <Sensors/private/Sensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroUISensors/private/SensorType-Swift.hpp>
+#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,20 +14,20 @@
 
 namespace margelo::nitro {
 
-  ::Sensors::SensorType JSIConverter<::Sensors::SensorType>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroUISensors::SensorType JSIConverter<::NitroUISensors::SensorType>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("accelerometer"): return ::Sensors::SensorType::fromRawValue(0);
-      case hashString("gyroscope"): return ::Sensors::SensorType::fromRawValue(1);
-      case hashString("magnetometer"): return ::Sensors::SensorType::fromRawValue(2);
-      case hashString("barometer"): return ::Sensors::SensorType::fromRawValue(3);
-      case hashString("device-motion"): return ::Sensors::SensorType::fromRawValue(4);
+      case hashString("accelerometer"): return ::NitroUISensors::SensorType::fromRawValue(0);
+      case hashString("gyroscope"): return ::NitroUISensors::SensorType::fromRawValue(1);
+      case hashString("magnetometer"): return ::NitroUISensors::SensorType::fromRawValue(2);
+      case hashString("barometer"): return ::NitroUISensors::SensorType::fromRawValue(3);
+      case hashString("device-motion"): return ::NitroUISensors::SensorType::fromRawValue(4);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum SensorType - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Sensors::SensorType>::toJSI(jsi::Runtime& runtime, const ::Sensors::SensorType& value) {
+  jsi::Value JSIConverter<::NitroUISensors::SensorType>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::SensorType& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"accelerometer">(runtime);
       case 1: return createJSIString<"gyroscope">(runtime);
@@ -39,7 +39,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Sensors::SensorType>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroUISensors::SensorType>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

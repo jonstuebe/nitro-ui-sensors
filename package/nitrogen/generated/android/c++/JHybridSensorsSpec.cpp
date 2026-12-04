@@ -5,28 +5,28 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JHybridSensorsSpec.hpp>
+#include <NitroUISensors/private/JHybridSensorsSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Sensors/private/JMotionPermission.hpp>
+#include <NitroUISensors/private/JMotionPermission.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Sensors/private/JListenerSubscription.hpp>
-#include <Sensors/private/JSensorType.hpp>
-#include <Sensors/private/JCallback_void_AxisReading.hpp>
+#include <NitroUISensors/private/JListenerSubscription.hpp>
+#include <NitroUISensors/private/JSensorType.hpp>
+#include <NitroUISensors/private/JCallback_void_AxisReading.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
-#include <Sensors/private/JAxisReading.hpp>
-#include <Sensors/private/JCallback_void_std__string.hpp>
+#include <NitroUISensors/private/JAxisReading.hpp>
+#include <NitroUISensors/private/JCallback_void_std__string.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <Sensors/private/JCallback_void_BarometerReading.hpp>
-#include <Sensors/private/JBarometerReading.hpp>
-#include <Sensors/private/JCallback_void_DeviceMotionReading.hpp>
-#include <Sensors/private/JDeviceMotionReading.hpp>
+#include <NitroUISensors/private/JCallback_void_BarometerReading.hpp>
+#include <NitroUISensors/private/JBarometerReading.hpp>
+#include <NitroUISensors/private/JCallback_void_DeviceMotionReading.hpp>
+#include <NitroUISensors/private/JDeviceMotionReading.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::sensors {
+namespace margelo::nitro::nitroui::sensors {
 
   JHybridSensorsSpec::~JHybridSensorsSpec() = default;
 
@@ -103,30 +103,30 @@ namespace margelo::nitro::app::sensors {
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addAccelerometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addAccelerometerListener");
+  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addAccelerometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addAccelerometerListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), intervalMs, onReading, onError);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addGyroscopeListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addGyroscopeListener");
+  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addGyroscopeListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addGyroscopeListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), intervalMs, onReading, onError);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addMagnetometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addMagnetometerListener");
+  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addMagnetometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_AxisReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addMagnetometerListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), intervalMs, onReading, onError);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addBarometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_BarometerReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_BarometerReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addBarometerListener");
+  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addBarometerListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_BarometerReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_BarometerReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addBarometerListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), intervalMs, onReading, onError);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addDeviceMotionListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_DeviceMotionReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_DeviceMotionReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::app::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addDeviceMotionListener");
+  jni::local_ref<JListenerSubscription> JHybridSensorsSpec::addDeviceMotionListener(jdouble intervalMs, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_DeviceMotionReading::JavaPart>>& onReading, const jni::local_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jdouble /* intervalMs */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_DeviceMotionReading::JavaPart>> /* onReading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::sensors::JCallback_void_std__string::JavaPart>> /* onError */)>("addDeviceMotionListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), intervalMs, onReading, onError);
     return __result;
   }
 
-} // namespace margelo::nitro::app::sensors
+} // namespace margelo::nitro::nitroui::sensors

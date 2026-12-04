@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JCallback_void_AxisReading.hpp>
+#include <NitroUISensors/private/JCallback_void_AxisReading.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Sensors/private/JAxisReading.hpp>
+#include <NitroUISensors/private/JAxisReading.hpp>
 
-namespace margelo::nitro::app::sensors {
+namespace margelo::nitro::nitroui::sensors {
 
   jni::local_ref<JCallback_void_AxisReading::JFunction_cxx> JCallback_void_AxisReading::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_AxisReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JAxisReading>>::Type reading) const {
+  JNIRetainedValue<void>::Type JCallback_void_AxisReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading>>::Type reading) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JAxisReading>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JAxisReading>>::borrow(reading));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading>>::borrow(reading));
   }
 
   jni::local_ref<JCallback_void_AxisReading::JavaPart> JCallback_void_AxisReading::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::sensors {
 
   JCallback_void_AxisReading::JCallback_void_AxisReading(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::sensors
+} // namespace margelo::nitro::nitroui::sensors

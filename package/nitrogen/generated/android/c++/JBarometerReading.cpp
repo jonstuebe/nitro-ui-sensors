@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JBarometerReading.hpp>
+#include <NitroUISensors/private/JBarometerReading.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -13,12 +13,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::sensors::JBarometerReading> JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JBarometerReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading> JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::sensors::JBarometerReading::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "pressure"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return margelo::nitro::nitroui::sensors::JBarometerReading::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "pressure"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JBarometerReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::sensors::JBarometerReading> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::sensors::JBarometerReading> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "pressure"), JSIConverter<jdouble>::toJSI(runtime, value->getPressure()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"), JSIConverter<jdouble>::toJSI(runtime, value->getRelativeAltitude()));
@@ -26,7 +26,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JBarometerReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

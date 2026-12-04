@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "sensors"
   ],
   "apple": {
-    "moduleName": "Sensors"
+    "moduleName": "NitroUISensors"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "sensors"
     ],
-    "cxxLibName": "Sensors"
+    "cxxLibName": "NitroUISensors"
   },
   "ignorePaths": [
     "**/node_modules",

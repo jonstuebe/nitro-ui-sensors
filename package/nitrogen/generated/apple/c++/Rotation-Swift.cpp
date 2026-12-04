@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/Rotation-Swift.hpp>
-#include <Sensors/private/Sensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroUISensors/private/Rotation-Swift.hpp>
+#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Sensors::Rotation JSIConverter<::Sensors::Rotation>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroUISensors::Rotation JSIConverter<::NitroUISensors::Rotation>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Sensors::Rotation::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alpha"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "beta"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gamma"))));
+    return ::NitroUISensors::Rotation::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "alpha"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "beta"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gamma"))));
   }
 
-  jsi::Value JSIConverter<::Sensors::Rotation>::toJSI(jsi::Runtime& runtime, const ::Sensors::Rotation& value) {
+  jsi::Value JSIConverter<::NitroUISensors::Rotation>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::Rotation& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "alpha"), JSIConverter<double>::toJSI(runtime, value.getAlpha_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "beta"), JSIConverter<double>::toJSI(runtime, value.getBeta_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Sensors::Rotation>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroUISensors::Rotation>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

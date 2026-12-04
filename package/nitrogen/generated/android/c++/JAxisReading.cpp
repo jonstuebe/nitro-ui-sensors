@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JAxisReading.hpp>
+#include <NitroUISensors/private/JAxisReading.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -13,12 +13,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::sensors::JAxisReading> JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JAxisReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading> JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::sensors::JAxisReading::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return margelo::nitro::nitroui::sensors::JAxisReading::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JAxisReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::sensors::JAxisReading> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::sensors::JAxisReading> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "x"), JSIConverter<jdouble>::toJSI(runtime, value->getX()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "y"), JSIConverter<jdouble>::toJSI(runtime, value->getY()));
@@ -27,7 +27,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JAxisReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JAxisReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

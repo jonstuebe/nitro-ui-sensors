@@ -5,33 +5,33 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/DeviceMotionReading-Swift.hpp>
-#include <Sensors/private/Sensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroUISensors/private/DeviceMotionReading-Swift.hpp>
+#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Sensors::DeviceMotionReading JSIConverter<::Sensors::DeviceMotionReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroUISensors::DeviceMotionReading JSIConverter<::NitroUISensors::DeviceMotionReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Sensors::DeviceMotionReading::init_cxx(JSIConverter<::Sensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))), JSIConverter<::Sensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))), JSIConverter<::Sensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))), JSIConverter<::Sensors::Rotation>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))), JSIConverter<::Sensors::Rotation>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return ::NitroUISensors::DeviceMotionReading::init_cxx(JSIConverter<::NitroUISensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))), JSIConverter<::NitroUISensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))), JSIConverter<::NitroUISensors::Vector3>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))), JSIConverter<::NitroUISensors::Rotation>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))), JSIConverter<::NitroUISensors::Rotation>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<::Sensors::DeviceMotionReading>::toJSI(jsi::Runtime& runtime, const ::Sensors::DeviceMotionReading& value) {
+  jsi::Value JSIConverter<::NitroUISensors::DeviceMotionReading>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::DeviceMotionReading& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "acceleration"), JSIConverter<::Sensors::Vector3>::toJSI(runtime, value.getAcceleration_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "gravity"), JSIConverter<::Sensors::Vector3>::toJSI(runtime, value.getGravity_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"), JSIConverter<::Sensors::Vector3>::toJSI(runtime, value.getAccelerationIncludingGravity_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotation"), JSIConverter<::Sensors::Rotation>::toJSI(runtime, value.getRotation_cxx()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"), JSIConverter<::Sensors::Rotation>::toJSI(runtime, value.getRotationRate_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "acceleration"), JSIConverter<::NitroUISensors::Vector3>::toJSI(runtime, value.getAcceleration_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "gravity"), JSIConverter<::NitroUISensors::Vector3>::toJSI(runtime, value.getGravity_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"), JSIConverter<::NitroUISensors::Vector3>::toJSI(runtime, value.getAccelerationIncludingGravity_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotation"), JSIConverter<::NitroUISensors::Rotation>::toJSI(runtime, value.getRotation_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"), JSIConverter<::NitroUISensors::Rotation>::toJSI(runtime, value.getRotationRate_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "timestamp"), JSIConverter<double>::toJSI(runtime, value.getTimestamp_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Sensors::DeviceMotionReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroUISensors::DeviceMotionReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Sensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))) && JSIConverter<::Sensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))) && JSIConverter<::Sensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))) && JSIConverter<::Sensors::Rotation>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))) && JSIConverter<::Sensors::Rotation>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp")));
+    return JSIConverter<::NitroUISensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))) && JSIConverter<::NitroUISensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))) && JSIConverter<::NitroUISensors::Vector3>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))) && JSIConverter<::NitroUISensors::Rotation>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))) && JSIConverter<::NitroUISensors::Rotation>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp")));
   }
 
 } // namespace margelo::nitro

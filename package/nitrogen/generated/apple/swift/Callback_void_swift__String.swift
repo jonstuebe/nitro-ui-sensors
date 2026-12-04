@@ -7,15 +7,15 @@
 
 public import NitroModules
 internal import CxxStdlib
-internal import SensorsAppleCxx
+internal import NitroUISensorsAppleCxx
 
-public typealias Callback_void_swift__String = margelo.nitro.app.sensors.swift_bridge.Callback_void_swift__String
+public typealias Callback_void_swift__String = margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String
 
 extension Callback_void_swift__String {
   public typealias Arguments = (String)
   public typealias Return = Void
-  public typealias AsyncResult = margelo.nitro.app.sensors.swift_bridge.Promise_void
-  private typealias bridge = margelo.nitro.app.sensors.swift_bridge
+  public typealias AsyncResult = margelo.nitro.nitroui.sensors.swift_bridge.Promise_void
+  private typealias bridge = margelo.nitro.nitroui.sensors.swift_bridge
 
   public func __nitroCallSync(_ arguments: Arguments) throws -> Return {
     return try withUnsafePointer(to: arguments) { (param0: UnsafePointer<String>) -> Return in

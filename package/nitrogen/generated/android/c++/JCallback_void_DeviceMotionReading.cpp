@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JCallback_void_DeviceMotionReading.hpp>
+#include <NitroUISensors/private/JCallback_void_DeviceMotionReading.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Sensors/private/JDeviceMotionReading.hpp>
+#include <NitroUISensors/private/JDeviceMotionReading.hpp>
 
-namespace margelo::nitro::app::sensors {
+namespace margelo::nitro::nitroui::sensors {
 
   jni::local_ref<JCallback_void_DeviceMotionReading::JFunction_cxx> JCallback_void_DeviceMotionReading::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_DeviceMotionReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading>>::Type reading) const {
+  JNIRetainedValue<void>::Type JCallback_void_DeviceMotionReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading>>::Type reading) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JDeviceMotionReading>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading>>::borrow(reading));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading>>::borrow(reading));
   }
 
   jni::local_ref<JCallback_void_DeviceMotionReading::JavaPart> JCallback_void_DeviceMotionReading::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::sensors {
 
   JCallback_void_DeviceMotionReading::JCallback_void_DeviceMotionReading(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::sensors
+} // namespace margelo::nitro::nitroui::sensors

@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get Sensors() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.sensors.Sensors')
+      hybridClass = NitroModules.getHybridClass('nitroui.sensors.Sensors')
     }
     return hybridClass
   },

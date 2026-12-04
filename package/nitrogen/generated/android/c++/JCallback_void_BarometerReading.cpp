@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JCallback_void_BarometerReading.hpp>
+#include <NitroUISensors/private/JCallback_void_BarometerReading.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Sensors/private/JBarometerReading.hpp>
+#include <NitroUISensors/private/JBarometerReading.hpp>
 
-namespace margelo::nitro::app::sensors {
+namespace margelo::nitro::nitroui::sensors {
 
   jni::local_ref<JCallback_void_BarometerReading::JFunction_cxx> JCallback_void_BarometerReading::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_BarometerReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JBarometerReading>>::Type reading) const {
+  JNIRetainedValue<void>::Type JCallback_void_BarometerReading::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading>>::Type reading) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JBarometerReading>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::sensors::JBarometerReading>>::borrow(reading));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::sensors::JBarometerReading>>::borrow(reading));
   }
 
   jni::local_ref<JCallback_void_BarometerReading::JavaPart> JCallback_void_BarometerReading::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::sensors {
 
   JCallback_void_BarometerReading::JCallback_void_BarometerReading(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::sensors
+} // namespace margelo::nitro::nitroui::sensors

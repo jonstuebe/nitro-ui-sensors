@@ -5,9 +5,9 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Sensors/private/JDeviceMotionReading.hpp>
-#include <Sensors/private/JVector3.hpp>
-#include <Sensors/private/JRotation.hpp>
+#include <NitroUISensors/private/JDeviceMotionReading.hpp>
+#include <NitroUISensors/private/JVector3.hpp>
+#include <NitroUISensors/private/JRotation.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -15,27 +15,27 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading> JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading> JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::sensors::JDeviceMotionReading::create(JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return margelo::nitro::nitroui::sensors::JDeviceMotionReading::create(JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::sensors::JDeviceMotionReading> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "acceleration"), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::toJSI(runtime, value->getAcceleration()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "gravity"), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::toJSI(runtime, value->getGravity()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::toJSI(runtime, value->getAccelerationIncludingGravity()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotation"), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::toJSI(runtime, value->getRotation()));
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"), JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::toJSI(runtime, value->getRotationRate()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "acceleration"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::toJSI(runtime, value->getAcceleration()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "gravity"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::toJSI(runtime, value->getGravity()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::toJSI(runtime, value->getAccelerationIncludingGravity()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotation"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::toJSI(runtime, value->getRotation()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::toJSI(runtime, value->getRotationRate()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "timestamp"), JSIConverter<jdouble>::toJSI(runtime, value->getTimestamp()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JDeviceMotionReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JDeviceMotionReading>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))) && JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))) && JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))) && JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))) && JSIConverter<jni::local_ref<margelo::nitro::app::sensors::JRotation>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp")));
+    return JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "acceleration"))) && JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "gravity"))) && JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JVector3>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accelerationIncludingGravity"))) && JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotation"))) && JSIConverter<jni::local_ref<margelo::nitro::nitroui::sensors::JRotation>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "rotationRate"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp")));
   }
 
 } // namespace margelo::nitro
