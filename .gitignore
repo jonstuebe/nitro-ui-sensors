@@ -1,0 +1,18 @@
+node_modules/
+.nitro/
+build/
+*.tgz
+.DS_Store
+# iOS
+Pods/
+DerivedData/
+xcuserdata/
+.build/
+.swiftpm/
+# Android
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+*.iml
+.idea/

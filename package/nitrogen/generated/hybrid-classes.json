@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "Sensors": {
+      "android": {
+        "implementation": {
+          "className": "HybridSensors"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridSensors"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
