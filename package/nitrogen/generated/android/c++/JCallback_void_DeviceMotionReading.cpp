@@ -5,10 +5,10 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JCallback_void_DeviceMotionReading.hpp>
+#include <NitroSensors/private/JCallback_void_DeviceMotionReading.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <NitroUISensors/private/JDeviceMotionReading.hpp>
+#include <NitroSensors/private/JDeviceMotionReading.hpp>
 
 namespace margelo::nitro::nitroui::sensors {
 

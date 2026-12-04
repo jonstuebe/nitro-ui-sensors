@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JHybridSensorsSpec.hpp>
+#include <NitroSensors/private/JHybridSensorsSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroUISensors/private/JMotionPermission.hpp>
+#include <NitroSensors/private/JMotionPermission.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <NitroUISensors/private/JListenerSubscription.hpp>
-#include <NitroUISensors/private/JSensorType.hpp>
-#include <NitroUISensors/private/JCallback_void_AxisReading.hpp>
+#include <NitroSensors/private/JListenerSubscription.hpp>
+#include <NitroSensors/private/JSensorType.hpp>
+#include <NitroSensors/private/JCallback_void_AxisReading.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
-#include <NitroUISensors/private/JAxisReading.hpp>
-#include <NitroUISensors/private/JCallback_void_std__string.hpp>
+#include <NitroSensors/private/JAxisReading.hpp>
+#include <NitroSensors/private/JCallback_void_std__string.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <NitroUISensors/private/JCallback_void_BarometerReading.hpp>
-#include <NitroUISensors/private/JBarometerReading.hpp>
-#include <NitroUISensors/private/JCallback_void_DeviceMotionReading.hpp>
-#include <NitroUISensors/private/JDeviceMotionReading.hpp>
+#include <NitroSensors/private/JCallback_void_BarometerReading.hpp>
+#include <NitroSensors/private/JBarometerReading.hpp>
+#include <NitroSensors/private/JCallback_void_DeviceMotionReading.hpp>
+#include <NitroSensors/private/JDeviceMotionReading.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 

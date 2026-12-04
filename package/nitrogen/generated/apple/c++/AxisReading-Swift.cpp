@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/AxisReading-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/AxisReading-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::AxisReading JSIConverter<::NitroUISensors::AxisReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::AxisReading JSIConverter<::NitroSensors::AxisReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroUISensors::AxisReading::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return ::NitroSensors::AxisReading::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::AxisReading>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::AxisReading& value) {
+  jsi::Value JSIConverter<::NitroSensors::AxisReading>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::AxisReading& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "x"), JSIConverter<double>::toJSI(runtime, value.getX_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "y"), JSIConverter<double>::toJSI(runtime, value.getY_cxx()));
@@ -25,7 +25,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::NitroUISensors::AxisReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::AxisReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

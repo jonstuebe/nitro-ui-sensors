@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import NitroUISensorsAppleCxx
+internal import NitroSensorsAppleCxx
 internal import NitroModulesAppleCxx
 
 /**
@@ -17,7 +17,7 @@ internal import NitroModulesAppleCxx
 public final class HybridSensorsSpec_cxx {
   /**
    * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::sensors::swift_bridge`)
-   * from `NitroUISensorsAppleCxx/NitroUISensorsAppleCxx.h`.
+   * from `NitroSensorsAppleCxx/NitroSensorsAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
   public typealias bridge = margelo.nitro.nitroui.sensors.swift_bridge
@@ -142,7 +142,7 @@ public final class HybridSensorsSpec_cxx {
   public final func getPermissions(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getPermissions()
-      __outResult.initializeMemory(as: margelo.nitro.nitroui.sensors.swift_bridge.Promise___NitroUISensors__MotionPermission.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.sensors.swift_bridge.Promise___NitroSensors__MotionPermission.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -152,7 +152,7 @@ public final class HybridSensorsSpec_cxx {
   public final func requestPermissions(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.requestPermissions()
-      __outResult.initializeMemory(as: margelo.nitro.nitroui.sensors.swift_bridge.Promise___NitroUISensors__MotionPermission.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.sensors.swift_bridge.Promise___NitroSensors__MotionPermission.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -161,7 +161,7 @@ public final class HybridSensorsSpec_cxx {
 
   public final func addAccelerometerListener(intervalMs: Double, onReading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addAccelerometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroUISensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addAccelerometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroSensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -173,7 +173,7 @@ public final class HybridSensorsSpec_cxx {
 
   public final func addGyroscopeListener(intervalMs: Double, onReading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addGyroscopeListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroUISensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addGyroscopeListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroSensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -185,7 +185,7 @@ public final class HybridSensorsSpec_cxx {
 
   public final func addMagnetometerListener(intervalMs: Double, onReading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addMagnetometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroUISensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addMagnetometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroSensors__AxisReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -197,7 +197,7 @@ public final class HybridSensorsSpec_cxx {
 
   public final func addBarometerListener(intervalMs: Double, onReading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addBarometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroUISensors__BarometerReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addBarometerListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroSensors__BarometerReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -209,7 +209,7 @@ public final class HybridSensorsSpec_cxx {
 
   public final func addDeviceMotionListener(intervalMs: Double, onReading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addDeviceMotionListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroUISensors__DeviceMotionReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addDeviceMotionListener(intervalMs: intervalMs, onReading: onReading.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void___NitroSensors__DeviceMotionReading.self), onError: onError.load(as: margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }

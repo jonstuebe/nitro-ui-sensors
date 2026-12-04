@@ -5,9 +5,9 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JDeviceMotionReading.hpp>
-#include <NitroUISensors/private/JVector3.hpp>
-#include <NitroUISensors/private/JRotation.hpp>
+#include <NitroSensors/private/JDeviceMotionReading.hpp>
+#include <NitroSensors/private/JVector3.hpp>
+#include <NitroSensors/private/JRotation.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>

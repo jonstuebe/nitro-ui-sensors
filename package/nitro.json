@@ -6,14 +6,14 @@
     "sensors"
   ],
   "apple": {
-    "moduleName": "NitroUISensors"
+    "moduleName": "NitroSensors"
   },
   "android": {
     "namespace": [
       "nitroui",
       "sensors"
     ],
-    "cxxLibName": "NitroUISensors"
+    "cxxLibName": "NitroSensors"
   },
   "ignorePaths": [
     "**/node_modules",

@@ -111,11 +111,11 @@ final class HybridSensors: HybridSensorsSpec {
   }
 
   func getPermissions() throws -> any Promise<MotionPermission> {
-    Promise___NitroUISensors__MotionPermission.resolved(with: MotionAuthorization.current)
+    Promise___NitroSensors__MotionPermission.resolved(with: MotionAuthorization.current)
   }
 
   func requestPermissions() throws -> any Promise<MotionPermission> {
-    let promise = Promise___NitroUISensors__MotionPermission.pending()
+    let promise = Promise___NitroSensors__MotionPermission.pending()
     MotionAuthorization.request { promise.resolve(result: $0) }
     return promise
   }

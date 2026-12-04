@@ -5,21 +5,21 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/ListenerSubscription-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/ListenerSubscription-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <memory>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::ListenerSubscription JSIConverter<::NitroUISensors::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::ListenerSubscription JSIConverter<::NitroSensors::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
     auto __remove = JSIConverter<Callback<void()>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
-    return ::NitroUISensors::ListenerSubscription::init_cxx(std::addressof(__remove));
+    return ::NitroSensors::ListenerSubscription::init_cxx(std::addressof(__remove));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::ListenerSubscription& value) {
+  jsi::Value JSIConverter<::NitroSensors::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::ListenerSubscription& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<Callback<void()>>::toJSI(runtime, makeCxxValue<Callback<void()>>([&](void* __outResult) {
       value.getRemove_cxx(__outResult);
@@ -27,7 +27,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::NitroUISensors::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

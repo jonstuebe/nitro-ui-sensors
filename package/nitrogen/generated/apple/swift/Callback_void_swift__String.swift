@@ -7,7 +7,7 @@
 
 public import NitroModules
 internal import CxxStdlib
-internal import NitroUISensorsAppleCxx
+internal import NitroSensorsAppleCxx
 
 public typealias Callback_void_swift__String = margelo.nitro.nitroui.sensors.swift_bridge.Callback_void_swift__String
 

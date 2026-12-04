@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/HybridSensorsSpecSwift.hpp>
+#include <NitroSensors/private/HybridSensorsSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
@@ -20,7 +20,7 @@ namespace margelo::nitro::nitroui::sensors {
 
   // Methods
 
-  bool HybridSensorsSpecSwift::isAvailable(::NitroUISensors::SensorType sensor) {
+  bool HybridSensorsSpecSwift::isAvailable(::NitroSensors::SensorType sensor) {
     auto __result = _swiftPart.isAvailable(sensor);
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
@@ -28,8 +28,8 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  Promise<::NitroUISensors::MotionPermission> HybridSensorsSpecSwift::getPermissions() {
-    auto __result = withCxxResult<Promise<::NitroUISensors::MotionPermission>>([&](void* __outResult) {
+  Promise<::NitroSensors::MotionPermission> HybridSensorsSpecSwift::getPermissions() {
+    auto __result = withCxxResult<Promise<::NitroSensors::MotionPermission>>([&](void* __outResult) {
       return _swiftPart.getPermissions(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -38,8 +38,8 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  Promise<::NitroUISensors::MotionPermission> HybridSensorsSpecSwift::requestPermissions() {
-    auto __result = withCxxResult<Promise<::NitroUISensors::MotionPermission>>([&](void* __outResult) {
+  Promise<::NitroSensors::MotionPermission> HybridSensorsSpecSwift::requestPermissions() {
+    auto __result = withCxxResult<Promise<::NitroSensors::MotionPermission>>([&](void* __outResult) {
       return _swiftPart.requestPermissions(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -48,10 +48,10 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  ::NitroUISensors::ListenerSubscription HybridSensorsSpecSwift::addAccelerometerListener(double intervalMs, const Callback<void(const ::NitroUISensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroSensors::ListenerSubscription HybridSensorsSpecSwift::addAccelerometerListener(double intervalMs, const Callback<void(const ::NitroSensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onReading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::NitroUISensors::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroSensors::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addAccelerometerListener(intervalMs, onReading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -62,10 +62,10 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  ::NitroUISensors::ListenerSubscription HybridSensorsSpecSwift::addGyroscopeListener(double intervalMs, const Callback<void(const ::NitroUISensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroSensors::ListenerSubscription HybridSensorsSpecSwift::addGyroscopeListener(double intervalMs, const Callback<void(const ::NitroSensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onReading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::NitroUISensors::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroSensors::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addGyroscopeListener(intervalMs, onReading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -76,10 +76,10 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  ::NitroUISensors::ListenerSubscription HybridSensorsSpecSwift::addMagnetometerListener(double intervalMs, const Callback<void(const ::NitroUISensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroSensors::ListenerSubscription HybridSensorsSpecSwift::addMagnetometerListener(double intervalMs, const Callback<void(const ::NitroSensors::AxisReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onReading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::NitroUISensors::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroSensors::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addMagnetometerListener(intervalMs, onReading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -90,10 +90,10 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  ::NitroUISensors::ListenerSubscription HybridSensorsSpecSwift::addBarometerListener(double intervalMs, const Callback<void(const ::NitroUISensors::BarometerReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroSensors::ListenerSubscription HybridSensorsSpecSwift::addBarometerListener(double intervalMs, const Callback<void(const ::NitroSensors::BarometerReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onReading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::NitroUISensors::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroSensors::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addBarometerListener(intervalMs, onReading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -104,10 +104,10 @@ namespace margelo::nitro::nitroui::sensors {
     return std::move(__result.value());
   }
 
-  ::NitroUISensors::ListenerSubscription HybridSensorsSpecSwift::addDeviceMotionListener(double intervalMs, const Callback<void(const ::NitroUISensors::DeviceMotionReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroSensors::ListenerSubscription HybridSensorsSpecSwift::addDeviceMotionListener(double intervalMs, const Callback<void(const ::NitroSensors::DeviceMotionReading&)>& onReading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onReading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::NitroUISensors::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroSensors::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addDeviceMotionListener(intervalMs, onReading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -120,12 +120,12 @@ namespace margelo::nitro::nitroui::sensors {
 
   // Constructor
 
-  ::NitroUISensors::HybridSensorsSpec_cxx HybridSensorsSpecSwift::constructor() {
-    auto __result = ::NitroUISensors::HybridSensorsSpec_cxx::constructor();
+  ::NitroSensors::HybridSensorsSpec_cxx HybridSensorsSpecSwift::constructor() {
+    auto __result = ::NitroSensors::HybridSensorsSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::NitroUISensors::HybridSensorsSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroSensors::HybridSensorsSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridSensorsSpecSwift::Class::get() {

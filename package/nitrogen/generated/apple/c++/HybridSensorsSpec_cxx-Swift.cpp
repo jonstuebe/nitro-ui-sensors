@@ -5,23 +5,23 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/HybridSensorsSpec_cxx-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
-#include <NitroUISensors/private/HybridSensorsSpecSwift.hpp>
+#include <NitroSensors/private/HybridSensorsSpec_cxx-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/HybridSensorsSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::HybridSensorsSpec_cxx JSIConverter<::NitroUISensors::HybridSensorsSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::HybridSensorsSpec_cxx JSIConverter<::NitroSensors::HybridSensorsSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::sensors::HybridSensorsSpecSwift>>::fromJSI(runtime, value);
-    return ::NitroUISensors::HybridSensorsSpec_cxx::fromUnsafe(margelo::nitro::nitroui::sensors::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__sensors__HybridSensorsSpec_(hybridSpec));
+    return ::NitroSensors::HybridSensorsSpec_cxx::fromUnsafe(margelo::nitro::nitroui::sensors::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__sensors__HybridSensorsSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::HybridSensorsSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::HybridSensorsSpec_cxx& value) {
-    auto hybridSpec = ::NitroUISensors::HybridSensorsSpec_cxx::getCxxPart(value);
+  jsi::Value JSIConverter<::NitroSensors::HybridSensorsSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::HybridSensorsSpec_cxx& value) {
+    auto hybridSpec = ::NitroSensors::HybridSensorsSpec_cxx::getCxxPart(value);
     return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::sensors::HybridSensorsSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::NitroUISensors::HybridSensorsSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::HybridSensorsSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::sensors::HybridSensorsSpecSwift>>::canConvert(runtime, value);
   }
 

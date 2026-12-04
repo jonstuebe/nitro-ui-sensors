@@ -5,29 +5,29 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/MotionPermission-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/MotionPermission-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::MotionPermission JSIConverter<::NitroUISensors::MotionPermission>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::MotionPermission JSIConverter<::NitroSensors::MotionPermission>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroUISensors::MotionPermission::init_cxx(JSIConverter<::NitroUISensors::MotionPermissionStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"))));
+    return ::NitroSensors::MotionPermission::init_cxx(JSIConverter<::NitroSensors::MotionPermissionStatus>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"))));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::MotionPermission>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::MotionPermission& value) {
+  jsi::Value JSIConverter<::NitroSensors::MotionPermission>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::MotionPermission& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::NitroUISensors::MotionPermissionStatus>::toJSI(runtime, value.getStatus_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "status"), JSIConverter<::NitroSensors::MotionPermissionStatus>::toJSI(runtime, value.getStatus_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain"), JSIConverter<bool>::toJSI(runtime, value.getCanAskAgain_cxx()));
     return object;
   }
 
-  bool JSIConverter<::NitroUISensors::MotionPermission>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::MotionPermission>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::NitroUISensors::MotionPermissionStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain")));
+    return JSIConverter<::NitroSensors::MotionPermissionStatus>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "status"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "canAskAgain")));
   }
 
 } // namespace margelo::nitro

@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/Vector3-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/Vector3-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::Vector3 JSIConverter<::NitroUISensors::Vector3>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::Vector3 JSIConverter<::NitroSensors::Vector3>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroUISensors::Vector3::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))));
+    return ::NitroSensors::Vector3::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "x"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "y"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "z"))));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::Vector3>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::Vector3& value) {
+  jsi::Value JSIConverter<::NitroSensors::Vector3>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::Vector3& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "x"), JSIConverter<double>::toJSI(runtime, value.getX_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "y"), JSIConverter<double>::toJSI(runtime, value.getY_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::NitroUISensors::Vector3>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::Vector3>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

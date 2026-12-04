@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JMotionPermission.hpp>
-#include <NitroUISensors/private/JMotionPermissionStatus.hpp>
+#include <NitroSensors/private/JMotionPermission.hpp>
+#include <NitroSensors/private/JMotionPermissionStatus.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>

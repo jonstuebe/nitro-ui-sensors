@@ -8,7 +8,7 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import NitroUISensorsAppleCxx
+internal import NitroSensorsAppleCxx
 
 public typealias Promise_void = margelo.nitro.nitroui.sensors.swift_bridge.Promise_void
 

@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JListenerSubscription.hpp>
-#include <NitroUISensors/private/JCallback_void.hpp>
+#include <NitroSensors/private/JListenerSubscription.hpp>
+#include <NitroSensors/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/JSIHelpers.hpp>

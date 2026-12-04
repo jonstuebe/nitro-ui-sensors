@@ -6,7 +6,7 @@
 ///
 
 public import NitroModules
-internal import NitroUISensorsAppleCxx
+internal import NitroSensorsAppleCxx
 internal import CxxStdlib
 
 @_expose(Cxx)

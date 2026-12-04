@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/BarometerReading-Swift.hpp>
-#include <NitroUISensors/private/NitroUISensors-Swift-Cxx-Umbrella.hpp>
+#include <NitroSensors/private/BarometerReading-Swift.hpp>
+#include <NitroSensors/private/NitroSensors-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::NitroUISensors::BarometerReading JSIConverter<::NitroUISensors::BarometerReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroSensors::BarometerReading JSIConverter<::NitroSensors::BarometerReading>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::NitroUISensors::BarometerReading::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "pressure"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
+    return ::NitroSensors::BarometerReading::init_cxx(JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "pressure"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))));
   }
 
-  jsi::Value JSIConverter<::NitroUISensors::BarometerReading>::toJSI(jsi::Runtime& runtime, const ::NitroUISensors::BarometerReading& value) {
+  jsi::Value JSIConverter<::NitroSensors::BarometerReading>::toJSI(jsi::Runtime& runtime, const ::NitroSensors::BarometerReading& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "pressure"), JSIConverter<double>::toJSI(runtime, value.getPressure_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "relativeAltitude"), JSIConverter<double>::toJSI(runtime, value.getRelativeAltitude_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::NitroUISensors::BarometerReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroSensors::BarometerReading>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

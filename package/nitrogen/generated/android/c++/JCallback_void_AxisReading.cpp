@@ -5,10 +5,10 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <NitroUISensors/private/JCallback_void_AxisReading.hpp>
+#include <NitroSensors/private/JCallback_void_AxisReading.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <NitroUISensors/private/JAxisReading.hpp>
+#include <NitroSensors/private/JAxisReading.hpp>
 
 namespace margelo::nitro::nitroui::sensors {
 
