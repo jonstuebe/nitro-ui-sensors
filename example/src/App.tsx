@@ -2,8 +2,9 @@
 // every sensor's listener at a chosen interval, the Motion & Fitness
 // permission, and the typed error for an invalid interval.
 import { useEffect, useMemo, useState } from 'react'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 import {
+  DEFAULT_INTERVAL_MS,
   getPermissionsAsync,
   isAvailableAsync,
   isSensorError,
@@ -14,6 +15,7 @@ import {
   type PermissionResponse,
   type Rotation,
   type SensorType,
+  type Unsubscribe,
   type Vector3,
 } from 'nitro-ui-sensors'
 
@@ -24,7 +26,10 @@ const titles: Record<SensorType, string> = {
   barometer: 'Barometer',
   'device-motion': 'Device motion',
 }
-const intervals = [100, 1000, 20] as const
+// `undefined` leaves `intervalMs` out, so the listener uses DEFAULT_INTERVAL_MS.
+const intervals = [100, 1000, 20, undefined] as const
+type Interval = (typeof intervals)[number]
+type StopWith = 'unsubscribe()' | 'remove()'
 
 const n = (value: number, digits = 2) => (value >= 0 ? ' ' : '') + value.toFixed(digits)
 const xyz = ({ x, y, z }: Vector3) => `x ${n(x)}  y ${n(y)}  z ${n(z)}`
@@ -86,22 +91,26 @@ function Body({ children }: { children: string }) {
 }
 
 /** One sensor: whether it's there, a toggle, and its latest reading and rate. */
-function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: number }) {
+function SensorRow({ sensor, intervalMs, stopWith }: { sensor: SensorType; intervalMs: Interval; stopWith: StopWith }) {
   const [available, setAvailable] = useState<boolean | undefined>(undefined)
+  const [memberAvailable, setMemberAvailable] = useState<boolean | undefined>(undefined)
   const [isOn, setIsOn] = useState(false)
   const [reading, setReading] = useState('')
   const [count, setCount] = useState(0)
   const [rate, setRate] = useState<number | undefined>(undefined)
+  const [gapMs, setGapMs] = useState<number | undefined>(undefined)
   const [error, setError] = useState('')
 
   useEffect(() => {
     isAvailableAsync(sensor).then(setAvailable)
+    sensors[sensor].isAvailableAsync().then(setMemberAvailable)
   }, [sensor])
 
   useEffect(() => {
     if (!isOn) return
     setCount(0)
     setRate(undefined)
+    setGapMs(undefined)
     let first: number | undefined
     let readings = 0
     const onReading = (text: string, timestamp: number) => {
@@ -109,15 +118,18 @@ function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: num
       first ??= timestamp
       setReading(text)
       setCount(readings)
-      if (timestamp > first) setRate((readings - 1) / (timestamp - first))
+      if (timestamp > first) {
+        setRate((readings - 1) / (timestamp - first))
+        setGapMs(((timestamp - first) * 1000) / (readings - 1))
+      }
     }
     const onError = (e: Error) => {
       setError(`Failed: ${isSensorError(e) ? `[${e.code}] ` : ''}${e.message}`)
       setIsOn(false)
     }
     try {
-      const options = { intervalMs, onError }
-      const unsubscribe =
+      const options = intervalMs === undefined ? { onError } : { intervalMs, onError }
+      const unsubscribe: Unsubscribe =
         sensor === 'barometer'
           ? sensors.barometer.addListener(
               (r) => onReading(`${r.pressure.toFixed(1)} hPa, altitude ${n(r.relativeAltitude)} m`, r.timestamp),
@@ -126,12 +138,12 @@ function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: num
           : sensor === 'device-motion'
             ? sensors['device-motion'].addListener((r) => onReading(describeMotion(r), r.timestamp), options)
             : sensors[sensor].addListener((r) => onReading(xyz(r), r.timestamp), options)
-      return unsubscribe
+      return stopWith === 'remove()' ? () => unsubscribe.remove() : unsubscribe
     } catch (e) {
       onError(e as Error)
       return undefined
     }
-  }, [sensor, isOn, intervalMs])
+  }, [sensor, isOn, intervalMs, stopWith])
 
   const status =
     error !== ''
@@ -139,12 +151,12 @@ function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: num
       : available === undefined
         ? 'Checking…'
         : !available
-          ? 'Unavailable on this device'
+          ? 'Unavailable on this device (Start should fail with [unavailable])'
           : !isOn
             ? count === 0 ? 'Available. Off.' : `Off. ${count} readings.`
             : count === 0
               ? 'Waiting for the first reading…'
-              : `On. ${count} readings${rate === undefined ? '' : ` (${rate.toFixed(1)} per second)`}.`
+              : `On. ${count} readings${rate === undefined || gapMs === undefined ? '' : ` (${rate.toFixed(1)} per second, mean gap ${gapMs.toFixed(0)} ms)`}.`
 
   const toggle = useMemo(
     () => () => {
@@ -157,9 +169,10 @@ function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: num
   return (
     <>
       <Section title={titles[sensor]} />
+      <Body>{`isAvailableAsync('${sensor}'): ${String(available)}, ${sensor}.isAvailableAsync(): ${String(memberAvailable)}`}</Body>
       <Body>{status}</Body>
       {reading !== '' ? <Body>{reading}</Body> : null}
-      {available ? <Button label={isOn ? `Stop ${sensor}` : `Start ${sensor}`} onPress={toggle} /> : null}
+      {available !== undefined ? <Button label={isOn ? `Stop ${sensor}` : `Start ${sensor}`} onPress={toggle} /> : null}
     </>
   )
 }
@@ -167,13 +180,18 @@ function SensorRow({ sensor, intervalMs }: { sensor: SensorType; intervalMs: num
 function SensorsScreen() {
   const colors = useColors()
   const insets = useSafeAreaInsets()
-  const [intervalMs, setIntervalMs] = useState<number>(intervals[0])
+  const [intervalMs, setIntervalMs] = useState<Interval>(intervals[0])
+  const [stopWith, setStopWith] = useState<StopWith>('unsubscribe()')
   const [permission, setPermission] = useState('Not checked yet.')
   const [failure, setFailure] = useState('')
 
   const nextInterval = useMemo(
     () => () =>
-      setIntervalMs((current) => intervals[(intervals.indexOf(current as (typeof intervals)[number]) + 1) % intervals.length]!),
+      setIntervalMs((current) => intervals[(intervals.indexOf(current) + 1) % intervals.length]),
+    []
+  )
+  const nextStopWith = useMemo(
+    () => () => setStopWith((current) => (current === 'unsubscribe()' ? 'remove()' : 'unsubscribe()')),
     []
   )
   const checkPermission = useMemo(
@@ -207,17 +225,37 @@ function SensorsScreen() {
     []
   )
 
+  const tryDoubleStop = useMemo(
+    () => () => {
+      try {
+        let readings = 0
+        const unsubscribe = sensors.accelerometer.addListener(() => (readings += 1), { intervalMs: 10 })
+        unsubscribe()
+        unsubscribe.remove()
+        unsubscribe()
+        setTimeout(() => setFailure(`Stopped three times without throwing; ${readings} readings after the first stop.`), 500)
+      } catch (e) {
+        setFailure(isSensorError(e) ? `SensorError [${e.code}]: ${e.message}` : String(e))
+      }
+    },
+    []
+  )
+
   return (
     <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ padding: 20, paddingTop: 20 + insets.top, paddingBottom: 20 + insets.bottom, gap: 10 }}>
+      <ScrollViewContent layout={{ padding: 20, paddingTop: 20 + insets.top, paddingBottom: 20 + insets.bottom, gap: 10 }}>
         <Text fontSize={28} color={colors.label}>Sensors</Text>
         <Text fontSize={15} color={colors.secondary}>
           CoreMotion on iOS, SensorManager on Android. Each sensor runs only while it's on. The iOS simulator has no
           motion sensors; the Android emulator's come from Extended Controls › Virtual sensors.
         </Text>
-        <Button label={`Interval: ${intervalMs} ms (tap to change)`} onPress={nextInterval} />
+        <Button
+          label={`Interval: ${intervalMs === undefined ? `default (${DEFAULT_INTERVAL_MS})` : intervalMs} ms (tap to change)`}
+          onPress={nextInterval}
+        />
+        <Button label={`Stop with: ${stopWith} (tap to change)`} onPress={nextStopWith} />
         {SENSOR_TYPES.map((sensor) => (
-          <SensorRow key={sensor} sensor={sensor} intervalMs={intervalMs} />
+          <SensorRow key={sensor} sensor={sensor} intervalMs={intervalMs} stopWith={stopWith} />
         ))}
         <Section title="Motion & Fitness permission (iOS barometer)" />
         <Body>{permission}</Body>
@@ -226,7 +264,8 @@ function SensorsScreen() {
         <Section title="Failure" />
         {failure !== '' ? <Body>{failure}</Body> : null}
         <Button label="Start with an invalid interval (fails)" onPress={tryInvalidInterval} />
-      </View>
+        <Button label="Stop one accelerometer listener three times" onPress={tryDoubleStop} />
+      </ScrollViewContent>
     </ScrollView>
   )
 }
