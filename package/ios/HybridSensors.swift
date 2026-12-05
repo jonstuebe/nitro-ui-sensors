@@ -149,6 +149,11 @@ final class HybridSensors: HybridSensorsSpec {
     onReading: any Callback<BarometerReading, Void>,
     onError: any Callback<String, Void>
   ) throws -> ListenerSubscription {
+    // Check for the hardware first, so a device without a barometer (or the
+    // simulator) throws `unavailable` instead of prompting for Motion & Fitness.
+    guard CMAltimeter.isRelativeAltitudeAvailable() else {
+      throw RuntimeError("This device has no \(SensorType.barometer.displayName).")
+    }
     // Without the key iOS terminates the app on the altimeter's first use.
     guard MotionAuthorization.hasUsageDescription else {
       throw RuntimeError("The barometer needs NSMotionUsageDescription in the app's Info.plist.")
