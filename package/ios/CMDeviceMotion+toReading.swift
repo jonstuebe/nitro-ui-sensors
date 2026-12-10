@@ -1,3 +1,4 @@
+#if !os(macOS)
 internal import CoreMotion
 
 /// Standard gravity in m/s², as expo-sensors and Android use.
@@ -24,3 +25,4 @@ extension CMDeviceMotion {
     )
   }
 }
+#endif

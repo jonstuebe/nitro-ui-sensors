@@ -1,6 +1,6 @@
 # nitro-ui-sensors
 
-Motion sensors for NitroUI apps on iOS and Android: accelerometer, gyroscope, magnetometer, barometer and device motion.
+Motion sensors for NitroUI apps on iOS, Android and macOS: accelerometer, gyroscope, magnetometer, barometer and device motion.
 
 CoreMotion on iOS, `SensorManager` on Android, behind one plain TypeScript API: listeners that return an unsubscribe function, Promises for availability and permissions, and a typed `SensorError`.
 
@@ -10,6 +10,7 @@ CoreMotion on iOS, `SensorManager` on Android, behind one plain TypeScript API: 
 |---|---|---|
 | iOS | 16.0 | `CMMotionManager`, `CMAltimeter` |
 | Android | API 26 (8.0) | `SensorManager` |
+| macOS | 13.0 | None. Every sensor reports unavailable and permissions report `granted`, as on Android. |
 
 Requires NitroUI 0.3 (`nitro-ui-renderer` 0.3.0 or later) and `nitro-core` 1.0 alpha.
 

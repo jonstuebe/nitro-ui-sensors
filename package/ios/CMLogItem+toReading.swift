@@ -1,3 +1,4 @@
+#if !os(macOS)
 internal import CoreMotion
 
 extension CMAccelerometerData {
@@ -18,3 +19,4 @@ extension CMAltitudeData {
     BarometerReading(pressure: pressure.doubleValue * 10, relativeAltitude: relativeAltitude.doubleValue, timestamp: timestamp)
   }
 }
+#endif

@@ -98,8 +98,8 @@ const toResponse = ({ status, canAskAgain }: MotionPermission): PermissionRespon
 
 /**
  * The Motion & Fitness permission, which only the iOS barometer needs. The
- * other sensors need none, and Android needs none: it's always granted
- * there. Without `NSMotionUsageDescription` in Info.plist it reads as denied.
+ * other sensors need none, and Android and macOS need none: it's always
+ * granted there. Without `NSMotionUsageDescription` in Info.plist it reads as denied.
  */
 export async function getPermissionsAsync(): Promise<PermissionResponse> {
   try {

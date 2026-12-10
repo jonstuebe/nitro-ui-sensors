@@ -1,3 +1,4 @@
+#if !os(macOS)
 internal import CoreMotion
 internal import Foundation
 
@@ -35,3 +36,4 @@ enum MotionAuthorization {
     }
   }
 }
+#endif
