@@ -1,3 +1,4 @@
+#if !os(macOS)
 internal import CoreMotion
 internal import Foundation
 internal import NitroModules
@@ -214,3 +215,65 @@ final class HybridSensors: HybridSensorsSpec {
     return error.localizedDescription
   }
 }
+#else
+internal import Foundation
+internal import NitroModules
+
+/// macOS has no motion sensors that CoreMotion reads, so every sensor is
+/// unavailable and adding a listener throws, as on a device without it.
+final class HybridSensors: HybridSensorsSpec {
+  func isAvailable(sensor: SensorType) throws -> Bool { false }
+
+  func getPermissions() throws -> any Promise<MotionPermission> {
+    Promise___NitroSensors__MotionPermission.resolved(with: MotionPermission(status: .denied, canAskAgain: false))
+  }
+
+  func requestPermissions() throws -> any Promise<MotionPermission> {
+    try getPermissions()
+  }
+
+  func addAccelerometerListener(
+    intervalMs: Double,
+    onReading: any Callback<AxisReading, Void>,
+    onError: any Callback<String, Void>
+  ) throws -> ListenerSubscription {
+    throw Self.unavailable(.accelerometer)
+  }
+
+  func addGyroscopeListener(
+    intervalMs: Double,
+    onReading: any Callback<AxisReading, Void>,
+    onError: any Callback<String, Void>
+  ) throws -> ListenerSubscription {
+    throw Self.unavailable(.gyroscope)
+  }
+
+  func addMagnetometerListener(
+    intervalMs: Double,
+    onReading: any Callback<AxisReading, Void>,
+    onError: any Callback<String, Void>
+  ) throws -> ListenerSubscription {
+    throw Self.unavailable(.magnetometer)
+  }
+
+  func addBarometerListener(
+    intervalMs: Double,
+    onReading: any Callback<BarometerReading, Void>,
+    onError: any Callback<String, Void>
+  ) throws -> ListenerSubscription {
+    throw Self.unavailable(.barometer)
+  }
+
+  func addDeviceMotionListener(
+    intervalMs: Double,
+    onReading: any Callback<DeviceMotionReading, Void>,
+    onError: any Callback<String, Void>
+  ) throws -> ListenerSubscription {
+    throw Self.unavailable(.deviceMotion)
+  }
+
+  private static func unavailable(_ sensor: SensorType) -> any Error {
+    RuntimeError("This device has no \(sensor.displayName).")
+  }
+}
+#endif

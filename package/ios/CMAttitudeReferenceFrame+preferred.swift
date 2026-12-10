@@ -1,3 +1,4 @@
+#if !os(macOS)
 internal import CoreMotion
 
 extension CMAttitudeReferenceFrame {
@@ -9,3 +10,4 @@ extension CMAttitudeReferenceFrame {
       : .xArbitraryCorrectedZVertical
   }
 }
+#endif
