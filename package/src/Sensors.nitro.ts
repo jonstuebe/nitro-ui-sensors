@@ -29,7 +29,7 @@ export declare class Sensors extends HybridObject {
 
   /**
    * The Motion & Fitness permission, which only the iOS barometer needs.
-   * Android needs none for these sensors, so it's always granted there.
+   * Android and macOS need none for these sensors, so it's always granted there.
    */
   getPermissions(): Promise<MotionPermission>
   /** Shows the Motion & Fitness prompt on iOS when it hasn't been answered. */

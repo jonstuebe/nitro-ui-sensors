@@ -224,8 +224,9 @@ internal import NitroModules
 final class HybridSensors: HybridSensorsSpec {
   func isAvailable(sensor: SensorType) throws -> Bool { false }
 
+  // Nothing to ask for, as on Android.
   func getPermissions() throws -> any Promise<MotionPermission> {
-    Promise___NitroSensors__MotionPermission.resolved(with: MotionPermission(status: .denied, canAskAgain: false))
+    Promise___NitroSensors__MotionPermission.resolved(with: MotionPermission(status: .granted, canAskAgain: true))
   }
 
   func requestPermissions() throws -> any Promise<MotionPermission> {
